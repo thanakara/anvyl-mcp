@@ -1,4 +1,4 @@
-## 1. `registry.py`
+## 1. `registry`
 
 The backbone everything else plugs into — a single-file, module-level plugin registry. Any function decorated with `@tool(...)` gets wrapped in metadata and stashed in a private dict `_TOOL_REGISTRY`, keyed by function name. Two accessors: `get`, `list_tools` expose it read-only from outside.
 

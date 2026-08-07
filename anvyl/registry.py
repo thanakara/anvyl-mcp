@@ -1,6 +1,3 @@
-"""Tool registry:
-A single module-level store that maps tool names ot their metadata and callables."""
-
 from typing import Any, Literal, TypedDict
 from dataclasses import KW_ONLY, dataclass
 from collections.abc import Callable
