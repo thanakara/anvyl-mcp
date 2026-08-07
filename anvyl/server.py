@@ -35,7 +35,7 @@ def _handle_initialize(id: JsonRpcId) -> dict[str, Any]:
         id=id,
         result={
             "protocolVersion": "2025-03-26",  # NOTE: Streamable HTTP
-            "serverInfo": {"name": "anvil", "version": __version__},
+            "serverInfo": {"name": "anvyl", "version": __version__},
             "capabilities": {"tools": {}},
         },
     )
