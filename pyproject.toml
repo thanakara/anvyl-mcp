@@ -1,0 +1,79 @@
+[build-system]
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"
+
+[project]
+name = "anvyl"
+version = "0.2.1"
+description = "custom MCP server — no SDK"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28.1",
+    "starlette>=1.4.1",
+    "uvicorn>=0.52.1",
+    "websockets>=17.0.1",
+]
+
+[dependency-groups]
+test = [
+    "mypy>=2.3.0",
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "pytest-socket>=0.8.0",
+    "ruff>=0.16.1",
+]
+
+[tool.pytest.ini_options]
+# -ra: Report all extra test outcomes
+# -v: Enable verbose output
+addopts = "-ra -v --no-header"
+markers = ["slow: tests that require real server subprocess"]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+# asyncio_mode = "auto"
+# asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+exclude = [".git", ".vscode"]
+
+[tool.ruff.lint]
+select = ["I", "B", "C", "E", "F", "W", "B9", "UP", "PL"]
+ignore = [
+    "W191",    # Indentation with tabs
+    "E731",    # Lambda assignment
+    "B905",    # zip without explicit strict
+    "PLR0913", # Too many arguments
+    "PLR0912", # Too many branches
+    "PLR0915", # Too many statements
+    "PLC0414", # Useless import alias
+]
+
+[tool.ruff.lint.isort]
+from-first = false
+length-sort = true
+lines-between-types = 1
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+# exclude = ["tests/"]
+
+[tool.ruff.lint.extend-per-file-ignores]
+"tests/**/*.py" = [
+    "S101",    # Asserts allowed
+    "ARG",     # Unused function args
+    "FBT",     # Booleans as positional arguments
+    "D104",
+    "PLR2004", # Magic value used in comparison
+]
