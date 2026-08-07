@@ -8,8 +8,8 @@ resolution-markers = [
 
 [[package]]
 name = "anvyl"
-version = "0.1.0"
-source = { virtual = "." }
+version = "0.2.1"
+source = { editable = "." }
 dependencies = [
     { name = "httpx" },
     { name = "starlette" },

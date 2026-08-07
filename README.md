@@ -1,12 +1,7 @@
-
-## A minimal MCP server built from scratch — no SDK.
-
-
 ## A minimal MCP server built from scratch — no SDK.
 
 > Implements the [Model Context Protocol](https://spec.modelcontextprotocol.io) (`2025-03-26`) 
-> over both **Streamable HTTP** and **WebSocket**, <br>with a clean separation between 
-> transport, protocol, registry, and execution layers.
+> over both **Streamable HTTP** and **WebSocket**, with a clean separation between transport, protocol, registry, and execution layers.
 
 
 
