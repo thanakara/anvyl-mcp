@@ -15,6 +15,7 @@ from anvyl.registry import tool
         },
         "required": ["url"],
     },
+    isolate=True,
 )
 def fetch(url: str) -> str:
     try:

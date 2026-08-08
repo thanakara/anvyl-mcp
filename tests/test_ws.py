@@ -97,7 +97,7 @@ def test_ws_tools_list_tool_shape(socket_temp_enable):
 
         # Internal fields
         assert "fn" not in tool
-        assert "sandbox" not in tool
+        assert "isolate" not in tool
 
 
 ###

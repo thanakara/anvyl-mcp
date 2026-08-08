@@ -48,5 +48,5 @@ Transport and protocol are fully decoupled. Both HTTP and WebSocket
 adapters call the same `dispatch()` — adding a new transport means 
 writing a thin adapter, not touching protocol logic.
 
-Tools are sandboxed per-tool: `shell` runs in an isolated subprocess 
+Tool isolation is set per-tool: `shell` runs in an isolated subprocess 
 with a timeout; trusted tools run inline.

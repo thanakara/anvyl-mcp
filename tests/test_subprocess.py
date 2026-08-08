@@ -1,7 +1,7 @@
 """~ E2E subprocess tests ~
 
 These use a real server in a real subprocess to verify that `runner.py` correctly
-sandboxes tool execution via multiprocessing. `TestClient` cannot test this — it runs
+isolates tool execution via multiprocessing. `TestClient` cannot test this — it runs
 in-process and the subprocess behavior (timeouts, isolation, process death)
 only manifests with a real server.
 NOTE: A pytest marker is appropriate here --.
@@ -64,7 +64,7 @@ def test_shell_runs_in_subprocess(socket_temp_enable, anvyl_server, server_port)
 
 
 @pytest.mark.slow
-def test_sandboxed_tool_isolated_from_server(
+def test_isolated_tool_isolated_from_server(
     socket_temp_enable, anvyl_server, server_port
 ):
     """Does a crashing tool bring donw the server?"""
@@ -92,12 +92,10 @@ def test_sandboxed_tool_isolated_from_server(
 
 @pytest.mark.skip
 @pytest.mark.slow
-def test_non_sandboxed_tool_runs_directly(
-    socket_temp_enable, anvyl_server, server_port
-):
-    """`readfile` runs directly (sandbox=False) and returns file content.
+def test_non_isolated_tool_runs_directly(socket_temp_enable, anvyl_server, server_port):
+    """`readfile` runs directly (isolate=False) and returns file content.
 
-    Verifies `runner._run`_direct is used for non-sandboxed tools —
+    Verifies `runner._run`_direct is used for non-isolated tools —
     no subprocess overhead, result still correct.
     """
     import os  # noqa: PLC0415

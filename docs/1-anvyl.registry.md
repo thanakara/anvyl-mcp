@@ -8,7 +8,7 @@ The backbone everything else plugs into — a single-file, module-level plugin r
 
 + `type ToolFn` — every tool is constrained to return `str`, since for MCP, tool results ultimately get serialized as text content back to the model.
 
-+ `ToolEntry` — once a tool's registered, nothing downstream can mutate its schema or swap its `fn` under it. `to_mcp_dict` is the **adapter** between internal representation and wire format. Notice how `sandbox` is NOT included — that's internal-only flag, not something the MCP client needs to see.
++ `ToolEntry` — once a tool's registered, nothing downstream can mutate its schema or swap its `fn` under it. `to_mcp_dict` is the **adapter** between internal representation and wire format. Notice how `isolate` is NOT included — that's internal-only flag, not something the MCP client needs to see.
 
 + `tool()` **decorator factory** — the actual registration mechanism.
 

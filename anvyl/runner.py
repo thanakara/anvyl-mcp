@@ -31,7 +31,7 @@ def _run_in_subprocess(
 ) -> str:
     """Spawns an isolated subprocess to run the tool.
 
-    Used only when entry.sandbox is True. Protects the main server
+    Used only when entry.isolate is True. Protects the main server
     from hangs, crashes, or resource exhaustion in the tool function"""
 
     result_queue: multiprocessing.Queue[WorkerPayload] = multiprocessing.Queue()
@@ -59,7 +59,7 @@ def _run_in_subprocess(
 def _run_direct(entry: ToolEntry, kwargs: Mapping[str, Any]) -> str:
     """Calls the tool function directly in the main process.
 
-    Used when entry.sandbox is False. No subprocess overhead —
+    Used when entry.isolate is False. No subprocess overhead —
     suitable for trusted, well-behaved tools."""
 
     try:
@@ -69,11 +69,11 @@ def _run_direct(entry: ToolEntry, kwargs: Mapping[str, Any]) -> str:
 
 
 def run(entry: ToolEntry, kwargs: Mapping[str, Any], timeout: int = 30) -> str:
-    """Dispatch tool execution based on the entry's sandbox flag.
+    """Dispatch tool execution based on the entry's isolate flag.
 
-    sandbox=True  → isolated subprocess with timeout
-    sandbox=False → direct call in the main process
+    isolate=True  → isolated subprocess with timeout
+    isolate=False → direct call in the main process
     """
-    if entry.sandbox:
+    if entry.isolate:
         return _run_in_subprocess(entry, kwargs, timeout)
     return _run_direct(entry, kwargs)

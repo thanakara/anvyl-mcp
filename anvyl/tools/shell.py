@@ -15,7 +15,7 @@ from anvyl.registry import tool
         },
         "required": ["command"],
     },
-    sandbox=True,
+    isolate=True,
 )
 def shell(command: str) -> str:
     try:

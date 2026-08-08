@@ -19,7 +19,7 @@ class ToolEntry:
     _: KW_ONLY
     description: str
     input_schema: InputSchema
-    sandbox: bool = False
+    isolate: bool = False
 
     def to_mcp_dict(self) -> dict[str, Any]:
         """Serialize to MCP tool shape for tools/list responses"""
@@ -33,14 +33,14 @@ class ToolEntry:
 
 _TOOL_REGISTRY: dict[str, ToolEntry] = {}
 
-type DecoratorFactory = Callable[[ToolFn], ToolFn]
+type ToolDecorator = Callable[[ToolFn], ToolFn]
 
 
 def tool(
     description: str,
     input_schema: InputSchema,
-    sandbox: bool = False,
-) -> DecoratorFactory:
+    isolate: bool = False,
+) -> ToolDecorator:
     """Decorator factory to register tool with metadata"""
 
     def decorator(fn: ToolFn) -> ToolFn:
@@ -49,7 +49,7 @@ def tool(
             fn,
             description=description,
             input_schema=input_schema,
-            sandbox=sandbox,
+            isolate=isolate,
         )
         return fn
 

@@ -16,7 +16,7 @@ def clean_registry():
         yield
 
 
-def test_tool_sandbox_default_and_enablable():
+def test_tool_isolate_default_and_enablable():
     """The same test can be applied to check if it can be enabled — I will skip it"""
 
     @tool(
@@ -32,30 +32,30 @@ def test_tool_sandbox_default_and_enablable():
         return "plain"
 
     @tool(
-        description="A sandboxed tool",
+        description="An isolated tool",
         input_schema={
             "type": "object",
             "properties": {},
             "required": [],
         },
-        sandbox=True,
+        isolate=True,
     )
-    def sandboxed_tool() -> str:
-        return "sandboxed"
+    def isolated_tool() -> str:
+        return "isolated"
 
     entry_plain_tool = registry.get("plain_tool")
-    entry_sandboxed_tool = registry.get("sandboxed_tool")
+    entry_isolated_tool = registry.get("isolated_tool")
 
     assert entry_plain_tool is not None
-    assert entry_sandboxed_tool is not None
-    assert entry_plain_tool.sandbox is False
-    assert entry_sandboxed_tool.sandbox is True
+    assert entry_isolated_tool is not None
+    assert entry_plain_tool.isolate is False
+    assert entry_isolated_tool.isolate is True
 
 
 def test_to_mcp_dict_shape():
     """`to_mcp_dict()` returns only the 3 mcp-facing fields.
 
-    `fn` & `sandbox` must not apper — they are internal server details
+    `fn` & `isolate` must not apper — they are internal server details
     which MCP clients should never see"""
 
     @tool(
@@ -65,7 +65,7 @@ def test_to_mcp_dict_shape():
             "properties": {"X": {"type": "string"}},
             "required": ["X"],
         },
-        sandbox=True,  # internal — must not appear
+        isolate=True,  # internal — must not appear
     )
     def shape_tool(X: str) -> str:
         return X
@@ -80,7 +80,7 @@ def test_to_mcp_dict_shape():
     assert mcp_dict["description"] == "Dict shape"
     assert mcp_dict["inputSchema"]["type"] == "object"
     assert "fn" not in mcp_dict
-    assert "sandbox" not in mcp_dict
+    assert "isolate" not in mcp_dict
 
 
 def test_tool_registers_by_function_name():

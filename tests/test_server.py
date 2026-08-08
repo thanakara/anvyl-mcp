@@ -127,7 +127,7 @@ def test_tools_list_tool_shape():
 
     # internal fields — must not be exposed to clients:
     assert "fn" not in tool
-    assert "sandbox" not in tool
+    assert "isolate" not in tool
 
 
 ###
